@@ -52,17 +52,14 @@ func Iteratif(A, B Mat) Mat {
 	var n int       // ukuran matriks
 	var C Mat       // matriks hasil
 	var i, j, k int // i = baris A, j = kolom B, k = indeks yang dijumlahkan
-	var t int       // penampung jumlah perkalian untuk satu sel
 
 	n = len(A)
 	C = newMat(n)
 	for i = 0; i < n; i++ {
 		for j = 0; j < n; j++ {
-			t = 0
 			for k = 0; k < n; k++ {
-				t += A[i][k] * B[k][j]
+				C[i][j] += A[i][k] * B[k][j]
 			}
-			C[i][j] = t
 		}
 	}
 	return C
